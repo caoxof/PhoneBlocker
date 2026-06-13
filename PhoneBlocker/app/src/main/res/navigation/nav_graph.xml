@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/rulesFragment">
+
+    <fragment
+        android:id="@+id/rulesFragment"
+        android:name="com.pixle9.phoneblocker.ui.rules.RulesFragment"
+        android:label="拦截规则" />
+
+    <fragment
+        android:id="@+id/logFragment"
+        android:name="com.pixle9.phoneblocker.ui.log.LogFragment"
+        android:label="拦截记录" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.pixle9.phoneblocker.ui.settings.SettingsFragment"
+        android:label="设置" />
+
+</navigation>

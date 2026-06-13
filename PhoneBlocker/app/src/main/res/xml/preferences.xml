@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="核心开关">
+        <SwitchPreferenceCompat
+            android:key="master_enabled"
+            android:title="启用电话拦截"
+            android:summary="关闭后所有拦截规则暂停生效"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="系统授权">
+        <Preference
+            android:key="open_call_screening"
+            android:title="设置为来电过滤应用"
+            android:summary="前往系统设置 → 默认应用 → 来电过滤，选择「电话拦截」" />
+
+        <Preference
+            android:key="open_app_permissions"
+            android:title="应用权限管理"
+            android:summary="查看联系人、电话状态等权限授权情况" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="关于">
+        <Preference
+            android:title="版本"
+            android:summary="1.0.0 — pixle9 PhoneBlocker" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

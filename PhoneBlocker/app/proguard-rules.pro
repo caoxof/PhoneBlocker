@@ -1,0 +1,2 @@
+-keep class com.pixle9.phoneblocker.data.** { *; }
+-keep class com.pixle9.phoneblocker.service.** { *; }
