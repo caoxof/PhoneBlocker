@@ -10,6 +10,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupWithNavController
 import com.pixle9.phoneblocker.R
 import com.pixle9.phoneblocker.databinding.ActivityMainBinding
@@ -39,10 +40,18 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setSupportActionBar(binding.toolbar)
+
         val navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
         binding.bottomNav.setupWithNavController(navController)
+
+        // 三个一级页面均为顶层目的地，标题随页签切换，不显示返回箭头
+        val appBarConfig = AppBarConfiguration(
+            setOf(R.id.rulesFragment, R.id.logFragment, R.id.settingsFragment)
+        )
+        binding.toolbar.setupWithNavController(navController, appBarConfig)
 
         checkAndRequestPermissions()
         checkScreeningServiceStatus()

@@ -36,8 +36,9 @@ class PhoneCallScreeningService : CallScreeningService() {
         scope.launch {
             val db = AppDatabase.getInstance(applicationContext)
             val rules = db.blockRuleDao().getEnabledRules()
-            val inContacts = ContactsHelper.isInContacts(applicationContext, phoneNumber)
-            val callerName = if (inContacts) ContactsHelper.getContactName(applicationContext, phoneNumber) else null
+            // 单次索引查询：同时得到「是否在通讯录」与联系人姓名
+            val callerName = ContactsHelper.lookupContactName(applicationContext, phoneNumber)
+            val inContacts = callerName != null
 
             val match = findMatchingRule(rules, phoneNumber, inContacts)
 

@@ -1,10 +1,13 @@
 package com.pixle9.phoneblocker.ui.rules
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.pixle9.phoneblocker.R
 import com.pixle9.phoneblocker.data.BlockAction
 import com.pixle9.phoneblocker.data.BlockRule
 import com.pixle9.phoneblocker.data.RuleType
@@ -17,11 +20,26 @@ class RulesAdapter(
 
     inner class ViewHolder(private val b: ItemRuleBinding) : RecyclerView.ViewHolder(b.root) {
         fun bind(rule: BlockRule) {
+            val ctx = b.root.context
             b.textRuleName.text = rule.name
             b.textRuleDesc.text = buildDescription(rule)
+
+            // Chip 配色按拦截方式区分
+            val (chipBg, chipText) = when (rule.blockAction) {
+                BlockAction.REJECT -> R.color.chip_reject_bg to R.color.chip_reject_text
+                BlockAction.SILENCE -> R.color.chip_silence_bg to R.color.chip_silence_text
+                BlockAction.SKIP_NOTIFICATION -> R.color.chip_skip_bg to R.color.chip_skip_text
+            }
             b.chipAction.text = actionLabel(rule.blockAction)
-            b.switchEnabled.isChecked = rule.enabled
+            b.chipAction.chipBackgroundColor = ColorStateList.valueOf(ContextCompat.getColor(ctx, chipBg))
+            b.chipAction.setTextColor(ContextCompat.getColor(ctx, chipText))
+            b.accentStrip.setBackgroundColor(ContextCompat.getColor(ctx, chipText))
+
+            // 停用时整卡降透明度，状态一目了然
+            b.root.alpha = if (rule.enabled) 1f else 0.5f
+
             b.switchEnabled.setOnCheckedChangeListener(null)
+            b.switchEnabled.isChecked = rule.enabled
             b.switchEnabled.setOnCheckedChangeListener { _, _ -> onToggle(rule) }
             b.btnDelete.setOnClickListener { onDelete(rule) }
         }

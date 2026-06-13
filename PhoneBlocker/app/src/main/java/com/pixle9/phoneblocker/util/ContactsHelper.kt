@@ -1,37 +1,33 @@
 package com.pixle9.phoneblocker.util
 
 import android.content.Context
+import android.net.Uri
 import android.provider.ContactsContract
-import android.telephony.PhoneNumberUtils
 
 object ContactsHelper {
 
-    fun isInContacts(context: Context, phoneNumber: String): Boolean {
-        val uri = ContactsContract.CommonDataKinds.Phone.CONTENT_URI
-        val projection = arrayOf(ContactsContract.CommonDataKinds.Phone.NUMBER)
-        val cursor = context.contentResolver.query(uri, projection, null, null, null)
-            ?: return false
+    /**
+     * 单次索引查询：命中通讯录返回联系人姓名，否则返回 null。
+     *
+     * 使用 PhoneLookup.CONTENT_FILTER_URI —— 系统对其做了号码归一化与索引，
+     * 比遍历全部联系人逐一 PhoneNumberUtils.compare 快一个数量级，
+     * 且来电拦截是热路径（每通来电都会执行），必须走索引查询。
+     */
+    fun lookupContactName(context: Context, phoneNumber: String): String? {
+        if (phoneNumber.isBlank()) return null
 
-        cursor.use {
-            while (it.moveToNext()) {
-                val contact = it.getString(0) ?: continue
-                if (PhoneNumberUtils.compare(phoneNumber, contact)) return true
-            }
-        }
-        return false
-    }
-
-    fun getContactName(context: Context, phoneNumber: String): String? {
-        val uri = android.net.Uri.withAppendedPath(
+        val uri = Uri.withAppendedPath(
             ContactsContract.PhoneLookup.CONTENT_FILTER_URI,
-            android.net.Uri.encode(phoneNumber)
+            Uri.encode(phoneNumber)
         )
         val projection = arrayOf(ContactsContract.PhoneLookup.DISPLAY_NAME)
-        val cursor = context.contentResolver.query(uri, projection, null, null, null)
-            ?: return null
 
-        return cursor.use {
+        return context.contentResolver.query(uri, projection, null, null, null)?.use {
             if (it.moveToFirst()) it.getString(0) else null
         }
     }
+
+    /** 是否在通讯录中。内部复用 lookupContactName，避免重复查询。 */
+    fun isInContacts(context: Context, phoneNumber: String): Boolean =
+        lookupContactName(context, phoneNumber) != null
 }

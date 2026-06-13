@@ -31,7 +31,7 @@ class LogFragment : Fragment() {
         }
 
         viewModel.totalCount.observe(viewLifecycleOwner) { count ->
-            binding.textTotalCount.text = "共拦截 $count 次"
+            binding.textTotalCount.text = "$count 次骚扰来电"
         }
 
         binding.btnClearLog.setOnClickListener {
