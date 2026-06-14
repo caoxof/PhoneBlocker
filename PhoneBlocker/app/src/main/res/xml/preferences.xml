@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
     <PreferenceCategory android:title="核心开关">
         <SwitchPreferenceCompat
@@ -10,16 +9,37 @@
             android:defaultValue="true" />
     </PreferenceCategory>
 
-    <PreferenceCategory android:title="系统授权">
+    <PreferenceCategory android:title="系统授权（必须完成）">
+
         <Preference
             android:key="open_call_screening"
-            android:title="设置为来电过滤应用"
-            android:summary="前往系统设置 → 默认应用 → 来电过滤，选择「电话拦截」" />
+            android:title="① 设置为来电过滤应用"
+            android:summary="点击跳转 → 默认应用 → 来电过滤 → 选择「电话拦截」" />
 
         <Preference
             android:key="open_app_permissions"
-            android:title="应用权限管理"
-            android:summary="查看联系人、电话状态等权限授权情况" />
+            android:title="② 检查应用权限"
+            android:summary="需要：联系人 / 电话 / 通话记录 三项权限全部允许" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="国内 ROM 必做（小米/华为/OPPO）">
+
+        <Preference
+            android:key="open_autostart"
+            android:title="③ 开启自启动权限"
+            android:summary="MIUI：安全中心 → 应用管理 → 权限 → 自启动 → 开启「电话拦截」\nEMUI：手机管家 → 应用启动管理 → 手动管理 → 开启" />
+
+        <Preference
+            android:key="open_battery"
+            android:title="④ 关闭电池优化"
+            android:summary="点击跳转，选择「不限制」，防止系统在后台杀死拦截服务" />
+
+        <Preference
+            android:key="open_notification"
+            android:title="⑤ 锁定后台（MIUI）"
+            android:summary="最近任务界面长按应用卡片 → 点击锁图标，防止 MIUI 清理后台时终止服务" />
+
     </PreferenceCategory>
 
     <PreferenceCategory android:title="关于">
