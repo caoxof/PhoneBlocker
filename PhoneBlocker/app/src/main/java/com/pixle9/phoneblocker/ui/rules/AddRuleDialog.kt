@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.google.android.material.R as MatR
 import com.pixle9.phoneblocker.R
 import com.pixle9.phoneblocker.data.BlockAction
 import com.pixle9.phoneblocker.data.BlockRule
@@ -15,6 +16,9 @@ import com.pixle9.phoneblocker.data.RuleType
 import com.pixle9.phoneblocker.databinding.DialogAddRuleBinding
 
 class AddRuleDialog : BottomSheetDialogFragment() {
+
+    // 强制 BottomSheet 容器本身也使用浅色主题
+    override fun getTheme(): Int = MatR.style.Theme_Material3_Light_BottomSheetDialog
 
     private var _binding: DialogAddRuleBinding? = null
     private val binding get() = _binding!!

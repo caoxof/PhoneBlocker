@@ -3,42 +3,38 @@
     <!-- 品牌主色 -->
     <color name="brand_primary">#1A66D9</color>
     <color name="brand_primary_dark">#0F4CB0</color>
-    <color name="brand_primary_light">#4D8CEF</color>
     <color name="brand_on_primary">#FFFFFF</color>
 
-    <!-- 强调/功能色 -->
-    <color name="accent_danger">#E03B3B</color>
-    <color name="accent_danger_container">#FDE7E7</color>
-    <color name="accent_warning">#E8910C</color>
-    <color name="accent_success">#1FA86B</color>
-    <color name="accent_silence">#7B5BD6</color>
-    <color name="accent_silence_container">#ECE6FB</color>
+    <!-- 功能色 -->
+    <color name="accent_danger">#C62828</color>
+    <color name="accent_danger_container">#FDEAEA</color>
+    <color name="accent_silence">#6A3DB8</color>
+    <color name="accent_silence_container">#EDE7F6</color>
 
-    <!-- 中性背景层级 -->
-    <color name="bg_page">#EEF2F8</color>
+    <!-- 背景层级（固定浅色，不跟随系统深色模式） -->
+    <color name="bg_page">#F0F4FA</color>
     <color name="surface_card">#FFFFFF</color>
-    <color name="surface_elevated">#FFFFFF</color>
 
-    <!-- 文字 -->
+    <!-- 文字（深色，保证在白色卡片上清晰） -->
     <color name="text_primary">#1A1C1E</color>
-    <color name="text_secondary">#5A6472</color>
-    <color name="text_hint">#9AA3B0</color>
-    <color name="divider">#E2E7EE</color>
+    <color name="text_secondary">#4A5568</color>
+    <color name="text_hint">#718096</color>
+    <color name="divider">#DDE3ED</color>
 
-    <!-- Chip 配色 -->
-    <color name="chip_reject_bg">#FDE7E7</color>
-    <color name="chip_reject_text">#C42B2B</color>
-    <color name="chip_silence_bg">#ECE6FB</color>
-    <color name="chip_silence_text">#5B3FB0</color>
+    <!-- Chip 配色：背景浅、文字深，确保可读 -->
+    <color name="chip_reject_bg">#FDEAEA</color>
+    <color name="chip_reject_text">#B71C1C</color>
+    <color name="chip_silence_bg">#EDE7F6</color>
+    <color name="chip_silence_text">#4527A0</color>
     <color name="chip_skip_bg">#E3EEFD</color>
-    <color name="chip_skip_text">#1A66D9</color>
+    <color name="chip_skip_text">#0D47A1</color>
 
     <!-- 兼容旧引用 -->
     <color name="md_theme_primary">#1A66D9</color>
     <color name="md_theme_onPrimary">#FFFFFF</color>
     <color name="md_theme_primaryContainer">#D7E4FB</color>
     <color name="md_theme_secondaryContainer">#E3EEFD</color>
-    <color name="md_theme_error">#E03B3B</color>
-    <color name="md_theme_background">#EEF2F8</color>
+    <color name="md_theme_error">#C62828</color>
+    <color name="md_theme_background">#F0F4FA</color>
     <color name="md_theme_surface">#FFFFFF</color>
 </resources>
