@@ -33,6 +33,15 @@
             </intent-filter>
         </service>
 
+        <!-- Backup receiver: ends call via TelecomManager when CallScreeningService role not held -->
+        <receiver
+            android:name=".receiver.IncomingCallReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.PHONE_STATE" />
+            </intent-filter>
+        </receiver>
+
     </application>
 
 </manifest>
