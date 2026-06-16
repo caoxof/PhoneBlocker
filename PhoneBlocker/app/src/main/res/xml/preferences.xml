@@ -19,7 +19,7 @@
         <Preference
             android:key="open_call_screening"
             android:title="① 设置为来电过滤应用"
-            android:summary="点击跳转 → 默认应用 → 来电过滤 → 选择「电话拦截」" />
+            android:summary="点击弹出系统授权对话框，选择「电话拦截」替换默认来电过滤应用" />
 
         <Preference
             android:key="open_app_permissions"

@@ -6,18 +6,27 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.pixle9.phoneblocker.R
 
 class SettingsFragment : PreferenceFragmentCompat() {
 
+    private val roleRequestLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        // 无论结果如何都刷新状态显示
+        updateRoleStatus()
+    }
+
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preferences, rootKey)
 
-        // ① 来电过滤默认应用
+        // ① 来电过滤默认应用 — 直接弹出系统角色授予对话框（Pixel/原生最可靠）
         findPreference<Preference>("open_call_screening")?.setOnPreferenceClickListener {
-            tryStart(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
+            requestScreeningRole()
             true
         }
 
@@ -61,6 +70,29 @@ class SettingsFragment : PreferenceFragmentCompat() {
     override fun onResume() {
         super.onResume()
         updateRoleStatus()
+    }
+
+    private fun requestScreeningRole() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val rm = requireContext().getSystemService(RoleManager::class.java)
+            if (rm == null) {
+                tryStart(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
+                return
+            }
+            if (rm.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)) {
+                Toast.makeText(requireContext(), "已是来电过滤应用", Toast.LENGTH_SHORT).show()
+                updateRoleStatus()
+                return
+            }
+            // 弹出系统角色授予对话框；个别机型不支持则降级到默认应用设置页
+            try {
+                roleRequestLauncher.launch(rm.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING))
+            } catch (e: Exception) {
+                tryStart(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
+            }
+        } else {
+            tryStart(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
+        }
     }
 
     private fun updateRoleStatus() {
