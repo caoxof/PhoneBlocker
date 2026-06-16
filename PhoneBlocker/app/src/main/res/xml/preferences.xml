@@ -2,6 +2,11 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
     <PreferenceCategory android:title="核心开关">
+        <Preference
+            android:key="role_status"
+            android:title="服务状态"
+            android:summary="检测中…"
+            android:selectable="false" />
         <SwitchPreferenceCompat
             android:key="master_enabled"
             android:title="启用电话拦截"

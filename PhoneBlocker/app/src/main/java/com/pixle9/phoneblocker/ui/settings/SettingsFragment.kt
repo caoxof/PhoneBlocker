@@ -1,5 +1,6 @@
 package com.pixle9.phoneblocker.ui.settings
 
+import android.app.role.RoleManager
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -30,7 +31,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
 
         // ③ 自启动 — 各厂商页面不同，跳到应用详情让用户自行找
         findPreference<Preference>("open_autostart")?.setOnPreferenceClickListener {
-            // 尝试 MIUI 自启动专属页面，失败则跳应用详情
             val miuiIntent = Intent("miui.intent.action.APP_PERM_EDITOR").apply {
                 putExtra("extra_pkgname", requireContext().packageName)
             }
@@ -55,6 +55,25 @@ class SettingsFragment : PreferenceFragmentCompat() {
         // ⑤ 最近任务（无法直接跳转，提示用户手动操作）
         findPreference<Preference>("open_notification")?.setOnPreferenceClickListener {
             true
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateRoleStatus()
+    }
+
+    private fun updateRoleStatus() {
+        val pref = findPreference<Preference>("role_status") ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val rm = requireContext().getSystemService(RoleManager::class.java)
+            val held = rm?.isRoleHeld(RoleManager.ROLE_CALL_SCREENING) == true
+            pref.summary = if (held)
+                "✅ 来电过滤已授权 — 拦截服务正在运行"
+            else
+                "❌ 未授权 — 请完成下方「① 设置为来电过滤应用」"
+        } else {
+            pref.summary = "Android 9 及以下，请手动在「默认应用」中设置来电过滤"
         }
     }
 
