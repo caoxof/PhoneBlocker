@@ -109,22 +109,22 @@ class PhoneCallScreeningService : CallScreeningService() {
     private fun buildResponse(action: BlockAction): CallResponse {
         return when (action) {
             BlockAction.REJECT -> CallResponse.Builder()
+                .setDisallowCall(true)
                 .setRejectCall(true)
-                .setDisallowCall(false)
                 .setSkipCallLog(false)
                 .setSkipNotification(false)
                 .build()
 
             BlockAction.SILENCE -> CallResponse.Builder()
-                .setRejectCall(false)
                 .setDisallowCall(false)
+                .setRejectCall(false)
                 .setSilenceCall(true)
                 .setSkipNotification(false)
                 .build()
 
             BlockAction.SKIP_NOTIFICATION -> CallResponse.Builder()
+                .setDisallowCall(true)
                 .setRejectCall(true)
-                .setDisallowCall(false)
                 .setSkipCallLog(false)
                 .setSkipNotification(true)
                 .build()
