@@ -8,6 +8,9 @@ on:
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Compile Debug APK
@@ -35,9 +38,43 @@ jobs:
         working-directory: PhoneBlocker
         run: gradle assembleDebug --no-daemon --stacktrace
 
-      - name: Upload APK
+      - name: Rename APK
+        run: |
+          cp PhoneBlocker/app/build/outputs/apk/debug/app-debug.apk \
+             PhoneBlocker-v1.0.${{ github.run_number }}.apk
+
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: PhoneBlocker-debug-${{ github.run_number }}
-          path: PhoneBlocker/app/build/outputs/apk/debug/app-debug.apk
+          path: PhoneBlocker-v1.0.${{ github.run_number }}.apk
           retention-days: 14
+
+      - name: Publish GitHub Release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: PhoneBlocker v1.0.${{ github.run_number }}
+          body: |
+            📱 **陌生来电拦截 App** — 自动构建
+
+            ## 下载
+            下方 **Assets** 里的 `PhoneBlocker-v1.0.${{ github.run_number }}.apk` 即为安装包，点击直接下载。
+
+            ## 安装与授权（Pixel / 原生 Android）
+            1. 安装 APK（首次需允许「安装未知来源应用」）
+            2. 打开 App → 底部「设置」页
+            3. 点「① 设置为来电过滤应用」→ 系统弹窗选「是」
+            4. 确认顶部「服务状态」显示 ✅ 已授权
+            5. 在「规则」页添加拦截规则（如：拦截非通讯录号码）
+
+            ## 功能
+            - 拦截非通讯录陌生号码
+            - 号段/前缀拦截（如 400、95 开头）
+            - 时段拦截（支持跨零点，如 22:00–08:00）
+            - 三种方式：直接挂断 / 静音振铃 / 拒接且不通知
+            - 拦截记录、总开关
+          files: PhoneBlocker-v1.0.${{ github.run_number }}.apk
+          draft: false
+          prerelease: false
